@@ -136,13 +136,13 @@ export default function NavBar({toggleCart, theme, onToggleTheme }) {
                         onClick={onToggleTheme}
                         className="theme-toggle-btn"
                     >
-                        {theme === "dark" ? "☀️" : 🌙"}
+                        {theme === "dark" ? "☀️" : "🌙"}
                     </button>
                     <Button variant="accent" size="sm" onClick={toggleCart}>
                             Order Now
                     </Button>
                 </div>
-                
+
             </div>
         </motion.header>
     )
