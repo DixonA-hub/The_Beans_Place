@@ -9,14 +9,14 @@ export default function ShoppingCart({
     removeItem,
 }) {
     const itemCount = useMemo(
-    () => items.reduce((sum, item) => sum + item.qty, 0),
-    [items],
+        () => items.reduce((sum, item) => sum + item.qty, 0),
+        [items],
     );
 
     const total = useMemo(
-    () => items.reduce((sum, item) => sum + item.price * item.qty, 0),
-    [items],
-        );
+        () => items.reduce((sum, item) => sum + item.price * item.qty, 0),
+        [items],
+    );
 
     const toggleCart = onToggleCart;
 
@@ -48,7 +48,7 @@ export default function ShoppingCart({
                         onClick={toggleCart}
                         aria-label="Close cart"
                     >
-                        ×
+                       ×
                     </button>
                 </div>
 
