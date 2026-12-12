@@ -37,6 +37,7 @@ import RibbonTicker from "./components/RibbonTicker";
 import FeaturesSection from "./components/FeaturesSection";
 import ProductShowcase from "./components/ProductShowcase";
 import CtaSection from "./components/CtaSection";
+import AboutSection from "./components/AboutSection";
 
 import imgEthiopianHarrar from "./assets/Ethiopian-Harrar-Bag.png";
 import imgColombianSupremo from "./assets/Colombian-Supremo-Bag.png";
@@ -71,7 +72,7 @@ import imgGuatemalaAntigua from "./assets/Guatemala-Antigua-Bag.png";
 
 const productCatalog = [
     {
-        id: 1, 
+        id: 1,
         name: "Ethiopian Harrar",
         origin: "Ethiopia",
         price: 18.99,
@@ -81,7 +82,7 @@ const productCatalog = [
         badge: "Best Seller"
     },
     {
-        id: 2, 
+        id: 2,
         name: "Colombian Supremo",
         origin: "Colombia",
         price: 16.99,
@@ -91,7 +92,7 @@ const productCatalog = [
         badge: null
     },
     {
-        id: 3, 
+        id: 3,
         name: "Kenya AA",
         origin: "Kenya",
         price: 21.99,
@@ -101,7 +102,7 @@ const productCatalog = [
         badge: "Staff Pick"
     },
     {
-        id: 4, 
+        id: 4,
         name: "Panama Geisha",
         origin: "Panama",
         price: 34.99,
@@ -111,7 +112,7 @@ const productCatalog = [
         badge: "Limited"
     },
     {
-        id: 5, 
+        id: 5,
         name: "Kona",
         origin: "Hawaii",
         price: 29.99,
@@ -121,7 +122,7 @@ const productCatalog = [
         badge: null
     },
     {
-        id: 6, 
+        id: 6,
         name: "Guatemala Antigua",
         origin: "Guatemala",
         price: 17.99,
@@ -142,22 +143,22 @@ export default function App() {
         return window.matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
             : "light";
-    }); 
+    });
 
     useEffect(() => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         window.localStorage.setItem("theme", theme);
     }, [theme]);
 
-    const toggleCart = () => setCartOpen((open) => !open); 
+    const toggleCart = () => setCartOpen((open) => !open);
 
     const addToCart = (product) => {
         setCartItems((current) => {
             const existing = current.find((item) => item.id === product.id);
             if (existing) {
-                    return current.map((item) =>
-                        item.id === product.id ? { ...item, qty: item.qty + 1 } : item, 
-                    ); 
+                return current.map((item) =>
+                    item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
+                );
             }
 
             return [...current, { ...product, qty: 1 }];
@@ -166,12 +167,13 @@ export default function App() {
 
     const updateCartQty = (id, delta) => {
         setCartItems((current) =>
-            current.map((item) =>
-                item.id === id
-                    ? { ...item, qty: Math.max(0, item.qty + delta) }
-                    : item, 
-            )
-            .filter((item) => item.qty > 0), 
+            current
+                .map((item) =>
+                    item.id === id
+                        ? { ...item, qty: Math.max(0, item.qty + delta) }
+                        : item,
+                )
+                .filter((item) => item.qty > 0),
         );
     };
 
@@ -187,14 +189,14 @@ export default function App() {
     return (
         <div className="app">
             {/* Shopping Cart */}
-            <ShoppingCart
+            <ShoppingCart 
                 isOpen={cartOpen}
-              onToggleCart={toggleCart}
-              items={cartItems}
-              updateQty={updateCartQty}
-              removeItem={removeFromCart}
-             />    
-             
+                onToggleCart={toggleCart}
+                items={cartItems}
+                updateQty={updateCartQty}
+                removeItem={removeFromCart}
+            />
+
             {/* NAVBAR */}
             <NavBar 
                 toggleCart={toggleCart}
@@ -223,21 +225,28 @@ export default function App() {
 
             {/* Product Showcase */}
             <section className="bg-cta">
-                <ProductShowcase products={productCatalog} addToCart={addToCart} />
+                <ProductShowcase products={productCatalog} addToCart={addToCart}/>
             </section>
-
+            
             {/* CTA */}
             <section className="bg-cta">
                 <CtaSection />
             </section>
 
             {/* About */}
+            <section className="bg-cta" id="about">
+                <AboutSection />
+            </section>
 
             {/* Contact */}
+            <section className="bg-cta" id="contact">
 
+            </section>
+            
             {/* Footer */}
+            <section className="bg-footer">
 
+            </section>
         </div>
     );
-}            
-
+}
